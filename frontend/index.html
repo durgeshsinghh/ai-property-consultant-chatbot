@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northstar One — AI Sales Advisor</title>
+    <meta name="description" content="AI sales assistant for Northstar One residential project in Sector 79, Gurugram. English, Hindi, and Hinglish agent.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Style Sheet -->
+    <link rel="stylesheet" href="assets/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Navigation Header -->
+        <header class="app-header">
+            <div class="brand-section">
+                <div class="brand-logo">
+                    <i data-lucide="home"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>Northstar One</h1>
+                    <span class="sub-brand">Sector 79, Gurugram • Apartments</span>
+                </div>
+            </div>
+            <div class="status-section">
+                <div class="status-badge" id="agent-status-badge">
+                    <span class="pulse-dot"></span>
+                    <span class="status-label">Agent Active</span>
+                </div>
+                <div class="model-info" id="model-info-label">
+                    Loading Model Info...
+                </div>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <!-- Left Pane: Chat Interface -->
+            <section class="chat-pane" aria-label="Chat with AI Sales Advisor">
+                <div class="chat-messages-container" id="chat-messages">
+                    <!-- Intro Greeting Message -->
+                    <div class="message ai-message fade-in">
+                        <div class="message-avatar">
+                            <i data-lucide="bot"></i>
+                        </div>
+                        <div class="message-bubble">
+                            <p><strong>Property Consultant</strong></p>
+                            <p>Namaste! Welcome to Northstar Homes. I am your property advisor for <strong>Northstar One</strong> in Sector 79, Gurugram.</p>
+                            <p>We offer 2 BHK homes starting at ₹1.35 Cr and 3 BHK starting at ₹1.75 Cr. Are you interested in a 2 BHK or 3 BHK layout?</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-wrapper">
+                    <!-- Typing Indicator -->
+                    <div class="typing-indicator" id="typing-indicator" style="display: none;">
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+
+                    <form class="chat-input-form" id="chat-form">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Ask about layouts, prices, or book a site visit..." 
+                            required 
+                            autocomplete="off"
+                        >
+                        <button type="submit" id="send-button" aria-label="Send message">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Pane: Real-Time Analytics Console -->
+            <aside class="analytics-pane" aria-label="Extracted Customer Analytics Dashboard">
+                <div class="pane-header">
+                    <i data-lucide="cpu"></i>
+                    <h2>Live Agent Analytics</h2>
+                </div>
+                
+                <div class="analytics-cards-grid">
+                    <!-- Card 1: Core Lead Details -->
+                    <div class="analytics-card">
+                        <h3>Customer Profile</h3>
+                        <div class="detail-row">
+                            <span class="detail-key">Name:</span>
+                            <span class="detail-value" id="val-name">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Preferred Config:</span>
+                            <span class="detail-value highlighted" id="val-config">—</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Budget Level:</span>
+                            <span class="detail-value" id="val-budget">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Intent & Status -->
+                    <div class="analytics-card">
+                        <h3>Lead Qualification</h3>
+                        <div class="detail-row">
+                            <span class="detail-key">Interest Level:</span>
+                            <span class="badge" id="val-interest">UNKNOWN</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Site Visit Status:</span>
+                            <span class="badge" id="val-site-visit">NOT_REQUESTED</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Timeline:</span>
+                            <span class="detail-value" id="val-timeline">—</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: System Flags -->
+                    <div class="analytics-card">
+                        <h3>Agent Routing Flags</h3>
+                        <div class="detail-row">
+                            <span class="detail-key">Human Escalation:</span>
+                            <span class="flag-badge" id="val-escalation">NO</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Follow Up:</span>
+                            <span class="flag-badge" id="val-follow-up">NO</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-key">Language:</span>
+                            <span class="detail-value" id="val-language">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Structured JSON Inspector -->
+                <div class="json-inspector">
+                    <div class="json-header">
+                        <span>Structured Output Payload (JSON)</span>
+                        <button class="btn-clear" id="btn-clear-session" title="Reset Session and Analytics">
+                            <i data-lucide="refresh-cw"></i> Reset Session
+                        </button>
+                    </div>
+                    <pre class="json-code"><code id="json-viewer">{}</code></pre>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <!-- Script Init -->
+    <script src="assets/script.js"></script>
+</body>
+</html>
